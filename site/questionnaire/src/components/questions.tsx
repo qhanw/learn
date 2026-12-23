@@ -1,6 +1,6 @@
 import { Card, Form, Space, Checkbox, ProgressBar } from "antd-mobile";
 
-export default ({ index, data }: any) => {
+export const QuestionList = ({ index, data }: any) => {
   return (
     <Card title="营养调查问卷">
       <article className="article">

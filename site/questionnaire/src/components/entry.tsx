@@ -1,14 +1,16 @@
-import { FC, RefObject } from "react";
+import type { RefObject } from "react";
 import { Card, Form, Picker, DatePicker, Input } from "antd-mobile";
 import type { DatePickerRef } from "antd-mobile/es/components/date-picker";
-import dayjs from "dayjs";
 
-type EntryProps = {
-  data?: any;
-  updateHandler?: (e: any) => void;
-};
+type EntryProps = { data?: any; updateHandler?: (e: any) => void };
 
-const Entry: FC<EntryProps> = () => {
+const formatDate = (value: number) =>
+  Temporal.Instant.fromEpochMilliseconds(value)
+    .toZonedDateTimeISO(Temporal.Now.timeZoneId())
+    .toPlainDate()
+    .toString();
+
+export const Entry = (props: EntryProps) => {
   return (
     <>
       <Card title="营养调查问卷">
@@ -19,11 +21,7 @@ const Entry: FC<EntryProps> = () => {
           </p>
         </article>
       </Card>
-      <Form
-        layout="horizontal"
-        mode="card"
-        initialValues={{ birthday: new Date() }}
-      >
+      <Form layout="horizontal" mode="card" initialValues={{ birthday: new Date() }}>
         <Form.Item label="性别" style={{ paddingLeft: 0 }}>
           <Picker
             columns={[
@@ -42,9 +40,7 @@ const Entry: FC<EntryProps> = () => {
                   <Input
                     onClick={open}
                     placeholder="请选择性别"
-                    value={items
-                      .map((item) => item?.label ?? "未选择")
-                      .join(" - ")}
+                    value={items.map((item) => item?.label ?? "未选择").join(" - ")}
                   />
                 </>
               );
@@ -62,9 +58,7 @@ const Entry: FC<EntryProps> = () => {
           style={{ paddingLeft: 0 }}
         >
           <DatePicker>
-            {(value) =>
-              value ? dayjs(value).format("YYYY-MM-DD") : "Please select"
-            }
+            {(value) => (value ? formatDate(value.getTime()) : "Please select")}
           </DatePicker>
         </Form.Item>
         <Form.Item name="height" label="身高" style={{ paddingLeft: 0 }}>
@@ -77,5 +71,3 @@ const Entry: FC<EntryProps> = () => {
     </>
   );
 };
-
-export default Entry;

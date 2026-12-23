@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { NoticeBar, Button, AutoCenter, Space } from "antd-mobile";
 
-import Entry from "./components/Entry";
-import Result from "./components/Result";
-import QuestionList from "./components/Questions";
+import { Entry } from "./components/entry";
+import { Result } from "./components/result";
+import { QuestionList } from "./components/questions";
 
 import { data } from "./constant";
 
-export default () => {
+export const App = () => {
   const navigate = useNavigate();
   const [tip, setTip] = useState(false);
   const [index, setIndex] = useState(0);
@@ -57,9 +57,7 @@ export default () => {
       case 0:
       default:
         return {
-          Template: () => (
-            <Entry data={submitData} updateHandler={updateHandler} />
-          ),
+          Template: () => <Entry data={submitData} updateHandler={updateHandler} />,
           Footer: () => (
             <Button color="success" onClick={start}>
               开始测试
@@ -90,13 +88,7 @@ export default () => {
 
   return (
     <div className="page">
-      {!tip ? (
-        <NoticeBar
-          content="Oops, something is wrong!"
-          color="alert"
-          closeable
-        />
-      ) : null}
+      {!tip ? <NoticeBar content="Oops, something is wrong!" color="alert" closeable /> : null}
 
       <Template />
       <footer style={{ margin: "48px 16px 8px" }}>

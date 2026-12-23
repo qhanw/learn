@@ -1,6 +1,6 @@
 import { Card } from "antd-mobile";
 
-export default ({ take }: any) => {
+export const Result = ({ take }: { take: number }) => {
   return (
     <Card title="营养调查问卷">
       <article className="article" style={{ textAlign: "center" }}>

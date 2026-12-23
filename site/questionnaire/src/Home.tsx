@@ -1,19 +1,15 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 import { Card, Button, Grid } from "antd-mobile";
 
 import { list } from "./constant"; // 列表数据
 
-export default () => {
+export const Home = () => {
   const navigate = useNavigate();
   return (
     <div style={{ backgroundColor: "#f2f2f2" }}>
       {list.map((item) => (
-        <Card
-          key={item.id}
-          title={item.title}
-          style={{ marginBottom: 12, borderRadius: 0 }}
-        >
+        <Card key={item.id} title={item.title} style={{ marginBottom: 12, borderRadius: 0 }}>
           <Grid columns={3} gap={8}>
             <Grid.Item span={2}>
               <h4 className="weui-media-box__title">{item.name}</h4>
