@@ -39,4 +39,4 @@ jobs:
           publish_branch: main
           publish_dir: ./site/blog-gatsby/public
           cname: gatsby.qhan.wang
-          
+
