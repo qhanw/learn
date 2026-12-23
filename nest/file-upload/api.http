@@ -1,0 +1,2 @@
+# curl -X POST http://localhost:3000/auth/login -d '{"username": "user1", "password":"user113"}' -H "Content-Type: application/json"
+

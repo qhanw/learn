@@ -1,0 +1,134 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  username String   @unique @db.VarChar(30)
+  password String   @db.VarChar(200)
+  email    String   @unique @db.VarChar(50)
+  salt     String   @db.VarChar(50)
+  type     Int      @default(1)
+  freezed  Boolean  @default(false)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  role Role[]
+
+  @@map("user")
+}
+
+model Role {
+  id   Int    @id @default(autoincrement())
+  name String @db.VarChar(50)
+  desc String @db.VarChar(255)
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  user       User[]
+  permission Permission[]
+
+  @@map("role")
+}
+
+model Permission {
+  id   Int    @id @default(autoincrement())
+  name String @db.VarChar(30)
+  code String @db.VarChar(30)
+  type Int
+  api  Api[]
+  role Role[]
+
+  @@map("permission")
+}
+
+model Api {
+  id           Int         @id @default(autoincrement())
+  url          String      @db.VarChar
+  method       String      @db.VarChar(30)
+  Permission   Permission? @relation(fields: [permissionId], references: [id])
+  permissionId Int?
+
+  @@map("api")
+}
+
+model Product {
+  id       Int      @id @default(autoincrement())
+  name     String   @db.VarChar(255)
+  price    BigInt   @db.BigInt
+  desc     String   @db.VarChar(255)
+  status   Int
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  images ProducImage[]
+  order  ProductToOrder[]
+
+  activity   Activity? @relation(fields: [activityId], references: [id])
+  activityId Int?      @unique
+
+  @@map("product")
+}
+
+model ProducImage {
+  id  Int    @id @default(autoincrement())
+  url String @db.VarChar
+
+  product   Product? @relation(fields: [productId], references: [id])
+  productId Int?
+
+  @@map("product_image")
+}
+
+model Order {
+  id       Int      @id @default(autoincrement())
+  name     String   @db.VarChar(50)
+  count    Int
+  status   Int
+  price    BigInt   @db.BigInt
+  discount Int
+  operator String   @db.VarChar
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  good ProductToOrder[]
+
+  @@map("order")
+}
+
+model ProductToOrder {
+  id        Int      @id @default(autoincrement())
+  Orders    Order?   @relation(fields: [orderId], references: [id])
+  orderId   Int?
+  product   Product? @relation(fields: [productId], references: [id])
+  productId Int?
+}
+
+model Activity {
+  id      Int      @id @default(autoincrement())
+  name    String   @db.VarChar(255)
+  status  Int
+  type    Int
+  desc    String   @db.Text
+  startAt DateTime
+  endAt   DateTime
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  product Product?
+
+  @@map("activity")
+}

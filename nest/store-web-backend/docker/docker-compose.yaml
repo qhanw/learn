@@ -1,0 +1,25 @@
+# Use postgres/example user/password credentials
+# version: '3.8' # https://docs.docker.com/compose/intro/history/
+
+services:
+  db:
+    image: postgres
+    container_name: pg
+    restart: always
+    ports:
+      - 5432:5432
+    volumes:
+      - ./data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: 13145
+
+  redis:
+    image: redis
+    container_name: redis
+    command: redis-server
+    volumes:
+      - ./redis:/var/lib/redis
+      - ./redis.conf:/usr/local/etc/redis/redis.conf
+    ports:
+      - 6379:6379
